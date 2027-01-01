@@ -82,7 +82,7 @@ export async function checkImage({ kind, image, story, page, portrait, photo, mo
     schema: SCHEMA,
     meter,
     // Scenes are checked once, so they get the stronger model; per-book pages use the fast one.
-    model: model || (kind === "scene" ? process.env.OPENAI_VISION_MODEL_SCENES || "gpt-4.1" : undefined),
+    model: model || (kind === "scene" ? process.env.OPENAI_VISION_MODEL_SCENES : undefined),
   });
   // Clamp boxes into the image.
   out.boxes = (out.boxes || [])
@@ -141,7 +141,7 @@ export async function checkCharacter({ image, description, meter }) {
     images: [{ buffer: image, mime: "image/jpeg", detail: "low" }],
     schema: SHEET,
     meter,
-    model: process.env.OPENAI_VISION_MODEL_SCENES || "gpt-4.1",
+    model: process.env.OPENAI_VISION_MODEL_SCENES,
   });
   const fails = [];
   if (!c.is_character) fails.push("draw the actual character, a finished illustration");
@@ -173,6 +173,6 @@ export async function checkPanel({ shaded, keep, meter }) {
     images: [{ buffer: shaded, mime: "image/jpeg", detail: "high" }],
     schema: PANEL,
     meter,
-    model: process.env.OPENAI_VISION_MODEL_SCENES || "gpt-4.1",
+    model: process.env.OPENAI_VISION_MODEL_SCENES,
   });
 }

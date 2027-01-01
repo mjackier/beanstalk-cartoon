@@ -148,7 +148,7 @@ export function createPipeline(store) {
     for (let a = 1; a <= MAX_GENERATIONS; a++) {
       const prompt = scenePrompt(story, page, slot, refs, { retryNotes: notes });
       const out = images.length
-        ? await editImage({ images, prompt, size: "1536x1024", quality: SCENE_QUALITY(), fidelity: "high", meter: { purpose: "scene", story: storyId, page: n } })
+        ? await editImage({ images, prompt, size: "1536x1024", quality: SCENE_QUALITY(), meter: { purpose: "scene", story: storyId, page: n } })
         : await generateImage({ prompt, size: "1536x1024", quality: SCENE_QUALITY(), meter: { purpose: "scene", story: storyId, page: n } });
       let check;
       try {
@@ -270,7 +270,7 @@ export function createPipeline(store) {
         const out = MOCK()
           ? { buffer: photo.buffer }
           : await hedged(
-              () => editImage({ images: [photo], prompt, size: "1024x1024", quality: PAGE_QUALITY(), fidelity: "high", meter: { purpose: "hero", bookId: book.id, userId, attempt: a } }),
+              () => editImage({ images: [photo], prompt, size: "1024x1024", quality: PAGE_QUALITY(), meter: { purpose: "hero", bookId: book.id, userId, attempt: a } }),
               "hero"
             );
         job.status = "checking";
@@ -383,9 +383,6 @@ export function createPipeline(store) {
                         prompt,
                         size: "1536x1024",
                         quality: PAGE_QUALITY(),
-                        // Low input fidelity: 517 instead of 10,885 image-input tokens, about $0.024 instead of
-                        // $0.107 a page, with the same scene and likeness in side-by-side tests (review-log run 1, fix 1).
-                        fidelity: process.env.PAGE_FIDELITY || "low",
                         meter: { purpose: "page", bookId: book.id, userId: user.id, page: n, attempt: a },
                       }),
                     `page ${n}`

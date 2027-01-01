@@ -798,7 +798,6 @@ app.post("/api/admin/experiment", requireUser, requireAdmin, async (req, res) =>
           prompt: heroSwapPrompt(story, story.pages[n - 1], chars[story.heroKey].description),
           size: "1536x1024",
           quality: v.quality || "low",
-          fidelity: v.fidelity,
           meter: { purpose: "experiment" },
         });
         experiments[runId].variants[i] = { ...v, ms: Date.now() - t0, image: out.buffer, usd: null };

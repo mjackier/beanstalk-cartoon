@@ -23,7 +23,7 @@ Mattan Jackier · MCON 368 · Beanstalk Storybook · https://beanstalk.jackier.x
    - rules: a name has only letters, spaces, hyphens and apostrophes; age 17 or under; no links, emails or
      phone numbers; a short list of obvious insults;
    - OpenAI's moderation endpoint (free);
-   - gpt-4.1-mini reads the name like a bookshop clerk: it must be a real-sounding name from any culture,
+   - gpt-6-luna reads the name like a bookshop clerk: it must be a real-sounding name from any culture,
      and insults, epithets, slurs, rude words and joke names are refused. The other fields must be fit for
      a children's book.
    Tested: "Stupid" (rules), "Stinky Pete" (name check), "I hate you all" (moderation), age 40 (rules) are
