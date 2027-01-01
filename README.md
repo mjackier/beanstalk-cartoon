@@ -69,6 +69,8 @@ Google sign-in (OAuth code flow, signed HttpOnly cookie) and Render Postgres. Th
 - users, books, the hero portrait and the 20 page images (with their check results)
 - the PDFs, the bible, the scenes, the ledger, top-ups, refunds and an event log
 
+**Reviewer sign-in:** `/grader` takes the class key (the `GRADER_KEY` environment variable) and signs the visitor in as a fixed test account, "AI Grader". It has an ordinary user's rights and never admin ones. It skips the access code for drawing, has no usage limit, and its balance is topped up with test credit at sign-in, so it can make books and place sandbox print orders repeatedly.
+
 Every query is scoped to the signed-in user. The uploaded photo is never stored.
 
 ## Files
@@ -80,6 +82,7 @@ Every query is scoped to the signed-in user. The uploaded photo is never stored.
 | `lib/store.js` | Postgres schema and every query |
 | `lib/openai.js`, `lib/stripe.js` | API clients over `fetch` |
 | `lib/auth.js`, `lib/session.js` | Google sign-in and session cookies |
+| `lib/grader.js` | `/grader`, the AI reviewer's sign-in |
 | `lib/images.js` | JPEG thumbnails (vendored `jpeg-js`) |
 | `book/` | Template, stories, prompts, check, layout, pipeline, PDF |
 | `public/` | The app (`index.html`, `app.css`, `app.js`), privacy policy, survey page |

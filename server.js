@@ -4,7 +4,7 @@ import crypto from "node:crypto";
 import { createApp, jsonBody, readBody, HttpError } from "./lib/http.js";
 import { logger, requestLogger } from "./lib/log.js";
 import { createStore, InsufficientFunds } from "./lib/store.js";
-import { registerAuth, requireUser, loginConfigured } from "./lib/auth.js";
+import { registerAuth, requireUser, isAdmin, loginConfigured } from "./lib/auth.js";
 import { hasKey, setUsageRecorder } from "./lib/openai.js";
 import { sniffMime } from "./lib/images.js";
 import * as stripe from "./lib/stripe.js";
@@ -34,8 +34,6 @@ app.static("public", { maxAge: 3600 });
 registerAuth(app, store);
 
 const money = (c) => `$${(c / 100).toFixed(2)}`;
-const isAdmin = (u) =>
-  Boolean(u) && (u.id === 1 || (process.env.ADMIN_EMAILS || "").split(",").map((s) => s.trim()).filter(Boolean).includes(u.email));
 
 // ------------------------------------------------------------------ generate password
 // Anything that spends real OpenAI money needs this password (it lives only in GENERATE_PASSWORD).
@@ -43,6 +41,7 @@ const GENERATE_PASSWORD = process.env.GENERATE_PASSWORD || "";
 const failed = new Map();
 function requirePassword(req, res, next) {
   if (!GENERATE_PASSWORD) return next();
+  if (req.user?.is_grader) return next(); // the class key already let the AI Grader account in
   const now = Date.now();
   const rec = failed.get(req.ip);
   if (rec && now - rec.since > 15 * 60 * 1000) failed.delete(req.ip);
