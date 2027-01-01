@@ -983,7 +983,7 @@ async function boot() {
     $("#balanceChip").textContent = money(state.me.balance || 0);
     $("#adminLink").hidden = !state.me.admin;
     $("#avatarImg").src = state.me.picture || "data:image/gif;base64,R0lGODlhAQABAAAAACw=";
-    $("#userEmail").textContent = state.me.email;
+    $("#userEmail").textContent = [state.me.name, state.me.email].filter(Boolean).join(" · ");
   }
   route();
 }
